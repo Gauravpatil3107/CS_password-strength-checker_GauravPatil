@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CS_PasswordStrengthChecker_GauravPatil</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 16mm 16mm 18mm 16mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            font-size: 10.5pt;
+            margin: 0;
+        }
+        .cover {
+            border: 2px solid #0f172a;
+            border-radius: 10px;
+            padding: 28px 26px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            margin-bottom: 20px;
+        }
+        .cover-tag {
+            display: inline-block;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 8.5pt;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        .cover h1 {
+            font-size: 21pt;
+            color: #0f172a;
+            margin: 0 0 6px 0;
+        }
+        .cover .subtitle {
+            font-size: 12pt;
+            color: #0369a1;
+            font-weight: 600;
+            margin: 0 0 18px 0;
+        }
+        .meta-grid {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        .meta-row {
+            display: table-row;
+        }
+        .meta-cell {
+            display: table-cell;
+            padding: 7px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 9.8pt;
+        }
+        .meta-cell.label {
+            width: 34%;
+            font-weight: 700;
+            color: #334155;
+            background: #f8fafc;
+        }
+        h2.section-title {
+            font-size: 13pt;
+            color: #0f172a;
+            border-left: 4px solid #0284c7;
+            padding: 4px 10px;
+            background: #f1f5f9;
+            margin: 18px 0 10px 0;
+            page-break-after: avoid;
+        }
+        h3 {
+            font-size: 10.8pt;
+            color: #0369a1;
+            margin: 10px 0 4px 0;
+            page-break-after: avoid;
+        }
+        p {
+            margin: 0 0 8px 0;
+            text-align: justify;
+        }
+        ul {
+            margin: 4px 0 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        .feature-card {
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0ea5e9;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: #f8fafc;
+            page-break-inside: avoid;
+        }
+        .feature-card strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 2px;
+        }
+        table.stack-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 12px 0;
+            font-size: 9.8pt;
+        }
+        table.stack-table th,
+        table.stack-table td {
+            border: 1px solid #cbd5e1;
+            padding: 7px 10px;
+            text-align: left;
+        }
+        table.stack-table th {
+            background: #0f172a;
+            color: #ffffff;
+        }
+        .screenshot-block {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 8px 0 10px 0;
+            background: #ffffff;
+            page-break-inside: avoid;
+        }
+        .screenshot-block img {
+            width: auto;
+            max-width: 100%;
+            max-height: 102mm;
+            margin: 0 auto;
+            border-radius: 5px;
+            border: 1px solid #94a3b8;
+            display: block;
+        }
+        .screenshot-caption {
+            font-size: 9.2pt;
+            color: #334155;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .repo-box {
+            border: 1.5px dashed #0284c7;
+            background: #f0f9ff;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 8px 0 12px 0;
+            page-break-inside: avoid;
+        }
+        .repo-box code {
+            font-family: Consolas, monospace;
+            font-size: 9.8pt;
+            color: #0369a1;
+            font-weight: 700;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover">
+        <div class="cover-tag">Cyber Security Capstone Project Report</div>
+        <h1>PassGuard: Password Strength Checker &amp; Secure Generator</h1>
+        <p class="subtitle">Empowering Cyber Security Awareness through Real-Time Entropy Diagnostics &amp; Cryptographic Password Generation</p>
+        <div class="meta-grid">
+            <div class="meta-row">
+                <div class="meta-cell label">Student Name</div>
+                <div class="meta-cell"><strong>Gaurav Patil</strong></div>
+            </div>
+            <div class="meta-row">
+                <div class="meta-cell label">Domain / Area</div>
+                <div class="meta-cell">Cyber Security Awareness</div>
+            </div>
+            <div class="meta-row">
+                <div class="meta-cell label">Project Title</div>
+                <div class="meta-cell">PassGuard — Password Strength Checker &amp; Secure Generator</div>
+            </div>
+            <div class="meta-row">
+                <div class="meta-cell label">Program</div>
+                <div class="meta-cell">Lenovo LEAP / Bharat Cares Internship Capstone Project</div>
+            </div>
+            <div class="meta-row">
+                <div class="meta-cell label">Submission Date</div>
+                <div class="meta-cell">December 16, 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">1. Selected Problem Statement and Reason for Selection</h2>
+    <p><strong>Selected Problem Statement:</strong> <em>&ldquo;Many users are unaware of how to create strong passwords, making their accounts vulnerable to hacking.&rdquo;</em> (Area: <strong>Cyber Security Awareness</strong>; Project Idea: <em>A password strength checker that analyzes and suggests secure passwords.</em>)</p>
+    <p><strong>Focus of the Problem Statement:</strong> This problem statement focuses on human-centric authentication security—specifically bridging the gap between how everyday users choose memorable passwords and how modern automated attacks (dictionary cracking, rule-based leetspeak guessing, and credential stuffing) compromise weak credentials.</p>
+    <p><strong>Why This Issue Is Important:</strong> Passwords remain the primary barrier protecting email accounts, banking portals, academic platforms, and cloud services. According to real-world breach analyses, millions of accounts still rely on predictable choices like <code>123456</code>, <code>password</code>, keyboard walks (<code>qwerty</code>), or simple character swaps such as <code>P@ssw0rd123</code>. Because most users lack visibility into password entropy and attacker cracking speeds, they unknowingly expose sensitive personal and organizational data to unauthorized access.</p>
+
+    <h2 class="section-title">2. Problem Statement Analysis</h2>
+    <ul>
+        <li><strong>What is the problem?</strong> Everyday internet users routinely create short, dictionary-based, or predictable passwords (including birth years, names, and keyboard sequences) and often reuse them across multiple websites without understanding how easily attackers crack them.</li>
+        <li><strong>Where does this problem exist?</strong> The problem exists across consumer web portals, college/internship accounts, social media platforms, e-commerce websites, and personal email services—anywhere password-based login is used without strict security guidance.</li>
+        <li><strong>Who is affected?</strong> Students, general internet users, small businesses, and IT organizations are all affected. A single compromised student or employee password can lead to identity theft, financial loss, or lateral entry into institutional networks.</li>
+        <li><strong>Why is it serious?</strong> Modern GPU cracking clusters can test billions of password combinations per second against leaked password hashes, and automated credential-stuffing bots continuously replay breached credentials across thousands of websites.</li>
+        <li><strong>What could happen if it is not solved?</strong> Unresolved weak password habits result in widespread account takeovers, data breaches, financial fraud, ransomware entry points, and loss of user trust in digital platforms.</li>
+    </ul>
+
+    <h2 class="section-title">3. Proposed Solution &amp; Project Objective</h2>
+    <p><strong>What the Project Is:</strong> <strong>PassGuard</strong> is a full-stack web application designed to educate users about password vulnerabilities and help them immediately create cryptographically strong credentials without exposing plaintext passwords.</p>
+    <p><strong>Project Objective:</strong> To provide an interactive, transparent, and privacy-preserving platform that measures true password resilience against modern brute-force and pattern attacks, recommends targeted fixes, generates high-entropy passwords/passphrases, and logs anonymized audit telemetry.</p>
+    <p><strong>How the System Works:</strong></p>
+    <ul>
+        <li>When a user enters a password in the web interface, the Flask backend (<code>password_engine.py</code>) calculates character-pool size, raw entropy, and pattern-adjusted <strong>effective entropy</strong>.</li>
+        <li>It runs multi-stage vulnerability checks: leetspeak normalization (catching variants like <code>P@ssw0rd123</code>), dictionary matching, keyboard-walk/sequence detection (<code>qwerty</code>, <code>1234</code>), repeated-character detection, and embedded year detection (<code>1900&ndash;2029</code>).</li>
+        <li>It estimates crack times across three realistic threat models (throttled online attacks at 100/s, slow offline hashes at 10k/s, and fast GPU clusters at 10B/s) and generates tailored recommendations.</li>
+        <li>The integrated generator uses Python&rsquo;s cryptographically secure <code>secrets</code> module (CSPRNG) to create custom random passwords or memorable multi-word passphrases.</li>
+        <li>Registered users authenticate using salted <strong>PBKDF2-HMAC-SHA256</strong> (600,000 iterations), and the SQLite backend (<code>passguard.db</code>) stores only anonymized audit metadata—<strong>never</strong> the tested plaintext passwords.</li>
+    </ul>
+    <p><strong>Who Will Use the Application:</strong> Students, everyday internet users, cybersecurity learners, and educators demonstrating practical password hygiene and secure backend credential storage.</p>
+
+    <h2 class="section-title">4. Project Features</h2>
+    <div class="feature-card">
+        <strong>1. Real-Time Password Strength &amp; Entropy Analyzer</strong>
+        Evaluates password length, character diversity (uppercase, lowercase, digits, symbols), Shannon-adjusted effective entropy (bits), and estimated crack times across online and offline GPU threat models. Automatically detects dictionary words, leetspeak substitutions, keyboard walks, repeated characters, and embedded years.
+    </div>
+    <div class="feature-card">
+        <strong>2. Cryptographic Password &amp; Passphrase Generator (CSPRNG)</strong>
+        Uses Python&rsquo;s <code>secrets</code> module to generate high-entropy random passwords (8&ndash;40 characters with customizable character sets and ambiguous-character exclusion) as well as memorable 3&ndash;7 word Diceware-style passphrases with one-click copy and instant re-analysis.
+    </div>
+    <div class="feature-card">
+        <strong>3. User Registration &amp; Salted Backend Authentication</strong>
+        Provides secure user registration and login backed by Werkzeug&rsquo;s <code>pbkdf2:sha256:600000</code> salted hashing. Demonstrates industry-standard credential protection so user passwords are never stored in plaintext inside the database.
+    </div>
+    <div class="feature-card">
+        <strong>4. Security Audit &amp; Telemetry Dashboard</strong>
+        Aggregates anonymized audit logs from SQLite to display total audits, average security score, average entropy, rating distribution charts, top vulnerability tags, and timestamped audit history without exposing any tested password text.
+    </div>
+    <div class="feature-card">
+        <strong>5. Backend Data Inspector &amp; Security Awareness Guide</strong>
+        Includes a live SQLite inspector showing persisted <code>users</code> (salted hashes) and <code>audit_logs</code> (anonymized JSON tags and entropy scores), alongside a Cyber Security Guide aligned with NIST SP 800-63B best practices.
+    </div>
+
+    <h2 class="section-title">5. Technology Stack</h2>
+    <table class="stack-table">
+        <thead>
+            <tr>
+                <th>Layer</th>
+                <th>Technologies Used</th>
+                <th>Purpose in PassGuard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Backend &amp; Logic</strong></td>
+                <td>Python 3.14, Flask 3.1.3, <code>secrets</code> module</td>
+                <td>REST JSON APIs, entropy &amp; pattern analysis engine, CSPRNG generation</td>
+            </tr>
+            <tr>
+                <td><strong>Security &amp; Hashing</strong></td>
+                <td>Werkzeug Security (<code>pbkdf2:sha256:600000</code>)</td>
+                <td>Salted user password hashing and zero-plaintext audit design</td>
+            </tr>
+            <tr>
+                <td><strong>Database</strong></td>
+                <td>SQLite 3 (<code>passguard.db</code>)</td>
+                <td>Persistent storage for <code>users</code> and anonymized <code>audit_logs</code></td>
+            </tr>
+            <tr>
+                <td><strong>Frontend UI</strong></td>
+                <td>HTML5, CSS3, Vanilla JavaScript (Fetch API), Jinja2</td>
+                <td>Interactive analyzer meter, generator controls, charts, and responsive views</td>
+            </tr>
+            <tr>
+                <td><strong>Testing</strong></td>
+                <td>Python <code>unittest</code> &amp; Flask Test Client</td>
+                <td>Automated verification of scoring rules, generators, hashing, and routes</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">6. Project Screenshots (Proof of Work)</h2>
+
+    <div class="screenshot-block">
+        <img src="../screenshots/01_homepage_analyzer_weak.png" alt="Homepage and Weak Password Analysis">
+        <div class="screenshot-caption">Figure 1: Homepage / Interface &mdash; Live Analyzer detecting leetspeak dictionary pattern (<code>P@ssw0rd123</code>, Score 3/100 Critical) alongside the CSPRNG Secure Generator.</div>
+    </div>
+
+    <div class="screenshot-block">
+        <img src="../screenshots/02_strong_password_feature.png" alt="Strong Password Analysis">
+        <div class="screenshot-caption">Figure 2: Key Feature &mdash; High-entropy strong password evaluation (<code>V9!kP#7mQ2$zR8@x</code>, Score 100/100 Very Strong, 104.87 bits effective entropy, centuries to crack).</div>
+    </div>
+
+    <div class="screenshot-block">
+        <img src="../screenshots/03_audit_dashboard.png" alt="Security Audit Dashboard">
+        <div class="screenshot-caption">Figure 3: Key Feature &mdash; Security Audit &amp; Telemetry Dashboard showing live SQLite metrics, rating distribution, vulnerability frequency tags, and recent audit history.</div>
+    </div>
+
+    <div class="screenshot-block">
+        <img src="../screenshots/04_backend_data.png" alt="Backend SQLite Database Inspector">
+        <div class="screenshot-caption">Figure 4: Backend Data &mdash; Live SQLite database tables proving salted PBKDF2-SHA256 user credential hashes (<code>users</code>) and anonymized audit telemetry (<code>audit_logs</code>).</div>
+    </div>
+
+    <h2 class="section-title">7. Open Source Repository</h2>
+    <div class="repo-box">
+        <p><strong>GitHub Repository Link:</strong></p>
+        <p><code>https://github.com/&lt;your-github-username&gt;/passguard-password-strength-checker</code></p>
+        <p style="font-size:9pt; color:#475569; margin-bottom:0;"><em>Note: Upload the project folder <code>password-strength-checker/</code> (including <code>README.md</code>, source code, and tests) to your GitHub account and replace the placeholder URL above before final upload on leapnextgenscholar.in (or run <code>python report/build_pdf.py</code> after editing <code>report/submission_report.html</code>).</em></p>
+    </div>
+
+    <h2 class="section-title">8. Future Scope</h2>
+    <ul>
+        <li><strong>Have I Been Pwned (HIBP) k-Anonymity Integration:</strong> Query breached password databases using 5-character SHA-1 hash prefixes so users can verify if a password appeared in real-world leaks without ever transmitting the password itself.</li>
+        <li><strong>Browser Extension &amp; Mobile Companion App:</strong> Build a Chrome/Edge extension and mobile app that warns users in real time during website sign-ups before weak passwords are submitted.</li>
+        <li><strong>Multi-Factor Authentication (MFA) &amp; Enterprise Policy Reports:</strong> Add TOTP/WebAuthn two-factor authentication for user accounts and exportable PDF/CSV compliance reports for institutional cyber awareness training.</li>
+        <li><strong>Multilingual Cyber Awareness Support:</strong> Localize recommendations and educational tips into regional Indian languages to increase accessibility for non-English-speaking users.</li>
+    </ul>
+
+</body>
+</html>

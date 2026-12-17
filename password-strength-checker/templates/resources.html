@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}PassGuard | Cyber Security Resources &amp; Best Practices{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Password Security &amp; Cyber Awareness Guide</h1>
+        <p>Practical standards aligned with NIST SP 800-63B and OWASP Authentication Cheat Sheets.</p>
+    </div>
+</section>
+
+<div class="grid-equal">
+    <article class="card">
+        <h2 class="card-title" style="margin-bottom:0.65rem;">1. Why Length Beats Complexity Tricks</h2>
+        <p style="color:#cbd5e1; font-size:0.92rem;">
+            Attackers use automated rule-based cracking (like Hashcat masks) that test predictable substitutions such as <code>P@ssw0rd1!</code> in milliseconds. Increasing length from 8 to 16 random characters multiplies the search space exponentially, making brute-force attacks infeasible even on GPU clusters.
+        </p>
+    </article>
+
+    <article class="card">
+        <h2 class="card-title" style="margin-bottom:0.65rem;">2. Use Random Passphrases (Diceware)</h2>
+        <p style="color:#cbd5e1; font-size:0.92rem;">
+            Four or five randomly selected unrelated words (e.g., <code>Cobalt-Falcon-Horizon-Quartz-48</code>) deliver high effective entropy while remaining easy to remember and type without writing passwords down on sticky notes.
+        </p>
+    </article>
+
+    <article class="card">
+        <h2 class="card-title" style="margin-bottom:0.65rem;">3. Prevent Credential Stuffing</h2>
+        <p style="color:#cbd5e1; font-size:0.92rem;">
+            Never reuse a password across email, banking, and social accounts. When one website suffers a data breach, automated bots replay leaked email/password pairs across hundreds of other services. Use a password manager to maintain unique credentials everywhere.
+        </p>
+    </article>
+
+    <article class="card">
+        <h2 class="card-title" style="margin-bottom:0.65rem;">4. Enable Multi-Factor Authentication (MFA)</h2>
+        <p style="color:#cbd5e1; font-size:0.92rem;">
+            Even a strong password can be phished or keylogged. Pair strong passwords with authenticator apps (TOTP) or hardware security keys (FIDO2/WebAuthn) to block unauthorized account takeovers.
+        </p>
+    </article>
+</div>
+{% endblock %}

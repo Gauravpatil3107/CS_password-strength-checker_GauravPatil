@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}PassGuard | Password Strength Analyzer &amp; Secure Generator{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Password Strength Analyzer &amp; Secure Generator</h1>
+        <p>Evaluate password entropy, detect dictionary or keyboard-walk vulnerabilities, estimate brute-force crack times, and generate cryptographically strong passwords.</p>
+    </div>
+    <div class="privacy-badge">Zero-Plaintext Storage: Passwords Never Saved</div>
+</section>
+
+<div class="grid-2">
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Live Password Security Analyzer</h2>
+                <p class="card-subtitle">Type a password or test a sample pattern below</p>
+            </div>
+            <span id="rating-badge" class="badge badge-critical">Critical</span>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="password-input" class="mono" placeholder="Enter password to evaluate..." autocomplete="off">
+            <button type="button" id="toggle-visibility" class="btn btn-secondary">Show</button>
+            <button type="button" id="analyze-save-btn" class="btn btn-primary">Save Audit</button>
+        </div>
+
+        <div class="sample-chips">
+            <span style="font-size:0.8rem; color:#94a3b8; align-self:center;">Quick Test:</span>
+            <button type="button" class="chip sample-chip" data-sample="P@ssw0rd123">P@ssw0rd123</button>
+            <button type="button" class="chip sample-chip" data-sample="qwerty2025">qwerty2025</button>
+            <button type="button" class="chip sample-chip" data-sample="Summer!92#">Summer!92#</button>
+            <button type="button" class="chip sample-chip" data-sample="V9!kP#7mQ2$zR8@x">V9!kP#7mQ2$zR8@x</button>
+        </div>
+
+        <div id="audit-status" class="flash success" style="display:none; margin-bottom:0.85rem;"></div>
+
+        <div class="meter-wrap">
+            <div class="meter-header">
+                <span>Overall Security Score</span>
+                <strong id="score-text">0 / 100</strong>
+            </div>
+            <div class="meter-track">
+                <div id="meter-fill" class="meter-fill"></div>
+            </div>
+        </div>
+
+        <div class="metrics-row">
+            <div class="metric-box">
+                <div class="label">Effective Entropy</div>
+                <div class="val" id="entropy-val">0 bits</div>
+            </div>
+            <div class="metric-box">
+                <div class="label">Password Length</div>
+                <div class="val" id="length-val">0 chars</div>
+            </div>
+            <div class="metric-box">
+                <div class="label">Character Pool</div>
+                <div class="val" id="pool-val">0 symbols</div>
+            </div>
+        </div>
+
+        <div class="metrics-row">
+            <div class="metric-box">
+                <div class="label">Online Throttled (100/s)</div>
+                <div class="val" id="crack-online" style="font-size:0.9rem;">Instant</div>
+            </div>
+            <div class="metric-box">
+                <div class="label">Offline Slow Hash (10k/s)</div>
+                <div class="val" id="crack-bcrypt" style="font-size:0.9rem;">Instant</div>
+            </div>
+            <div class="metric-box">
+                <div class="label">Fast GPU Cluster (10B/s)</div>
+                <div class="val" id="crack-gpu" style="font-size:0.9rem;">Instant</div>
+            </div>
+        </div>
+
+        <div id="checklist-grid" class="checklist">
+            <div class="check-item failed"><span>&#10006;</span><span>At least 12 characters</span></div>
+            <div class="check-item failed"><span>&#10006;</span><span>Uppercase letters (A-Z)</span></div>
+            <div class="check-item failed"><span>&#10006;</span><span>Lowercase letters (a-z)</span></div>
+            <div class="check-item failed"><span>&#10006;</span><span>Numbers (0-9)</span></div>
+            <div class="check-item failed"><span>&#10006;</span><span>Special symbols (!@#$...)</span></div>
+            <div class="check-item failed"><span>&#10006;</span><span>No common words or patterns</span></div>
+        </div>
+
+        <div class="list-box issues">
+            <h3>Detected Vulnerabilities &amp; Pattern Findings</h3>
+            <ul id="issues-list">
+                <li>Enter a password to view real-time vulnerability diagnostics.</li>
+            </ul>
+        </div>
+
+        <div class="list-box">
+            <h3>Actionable Security Recommendations</h3>
+            <ul id="recommendations-list">
+                <li>Use 12-16+ unique characters or a 4-word random passphrase.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">CSPRNG Secure Generator</h2>
+                <p class="card-subtitle">Powered by Python <code>secrets</code> module</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn gen-tab active" data-mode="password">Random Password</button>
+            <button type="button" class="tab-btn gen-tab" data-mode="passphrase">Memorable Passphrase</button>
+        </div>
+
+        <div class="generated-box">
+            <span id="generated-output" class="mono" style="font-size:1rem; color:#6ee7b7;">Generating...</span>
+            <button type="button" id="copy-generated-btn" class="btn btn-secondary btn-sm">Copy</button>
+        </div>
+        <p id="generated-meta" style="font-size:0.82rem; color:#94a3b8; margin-bottom:1rem;"></p>
+
+        <div id="password-options">
+            <div class="form-row">
+                <label for="gen-length">Password Length: <strong id="gen-length-val">16</strong> characters</label>
+                <input type="range" id="gen-length" min="8" max="40" value="16" style="width:100%;">
+            </div>
+
+            <div class="checkbox-grid">
+                <label class="checkbox-label"><input type="checkbox" id="opt-upper" checked> Uppercase (A-Z)</label>
+                <label class="checkbox-label"><input type="checkbox" id="opt-lower" checked> Lowercase (a-z)</label>
+                <label class="checkbox-label"><input type="checkbox" id="opt-digits" checked> Numbers (0-9)</label>
+                <label class="checkbox-label"><input type="checkbox" id="opt-symbols" checked> Symbols (!@#$%)</label>
+            </div>
+            <label class="checkbox-label" style="margin-bottom:1rem;">
+                <input type="checkbox" id="opt-ambiguous" checked> Exclude ambiguous characters (i, l, 1, L, o, 0, O)
+            </label>
+        </div>
+
+        <div id="passphrase-options" style="display:none;">
+            <div class="form-row">
+                <label for="gen-words">Word Count: <strong id="gen-words-val">4</strong> words</label>
+                <input type="range" id="gen-words" min="3" max="7" value="4" style="width:100%;">
+            </div>
+            <div class="form-row">
+                <label for="gen-sep">Word Separator</label>
+                <select id="gen-sep">
+                    <option value="-">Hyphen (-)</option>
+                    <option value="_">Underscore (_)</option>
+                    <option value=".">Dot (.)</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" id="generate-btn" class="btn btn-primary" style="flex:1;">Generate New</button>
+            <button type="button" id="test-generated-btn" class="btn btn-secondary" style="flex:1;">Analyze &amp; Log</button>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

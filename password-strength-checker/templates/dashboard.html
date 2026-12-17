@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}PassGuard | Security Audit Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Security Audit &amp; Telemetry Dashboard</h1>
+        <p>Live aggregated password strength metrics and anonymized vulnerability trends stored in SQLite.</p>
+    </div>
+    <a href="{{ url_for('backend_data') }}" class="btn btn-secondary">Inspect Raw Backend Tables</a>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Audits Logged</div>
+        <div class="stat-value">{{ stats.total_checks }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Average Score</div>
+        <div class="stat-value">{{ stats.avg_score }}/100</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Average Entropy</div>
+        <div class="stat-value">{{ stats.avg_entropy }} bits</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Average Length</div>
+        <div class="stat-value">{{ stats.avg_length }} chars</div>
+    </div>
+</div>
+
+<div class="grid-equal" style="margin-bottom:1.5rem;">
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">Strength Rating Distribution</h2>
+        </div>
+        {% set total = stats.total_checks if stats.total_checks > 0 else 1 %}
+        {% for label, count in stats.rating_counts.items() %}
+            {% set pct = ((count / total) * 100) | round(0) | int %}
+            <div class="bar-row">
+                <span>{{ label }}</span>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: {{ pct }}%;"></div>
+                </div>
+                <strong style="text-align:right;">{{ count }}</strong>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">Most Frequent Vulnerability Tags</h2>
+        </div>
+        {% if stats.issue_counts %}
+            {% for tag, count in stats.issue_counts.items() %}
+                {% set pct = ((count / total) * 100) | round(0) | int %}
+                <div class="bar-row">
+                    <span class="mono" style="font-size:0.78rem;">{{ tag }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: {{ pct }}%; background: linear-gradient(90deg, #f97316, #ef4444);"></div>
+                    </div>
+                    <strong style="text-align:right;">{{ count }}</strong>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="card-subtitle">No weakness tags logged yet. Run password audits on the Analyzer page.</p>
+        {% endif %}
+    </section>
+</div>
+
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Recent Anonymized Audit History</h2>
+            <p class="card-subtitle">Only security metadata is recorded; actual passwords are never persisted.</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Audit ID</th>
+                    <th>User</th>
+                    <th>Length</th>
+                    <th>Effective Entropy</th>
+                    <th>Score</th>
+                    <th>Rating</th>
+                    <th>Detected Tags</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in stats.recent_logs %}
+                <tr>
+                    <td>#{{ log.id }}</td>
+                    <td>{{ log.username }}</td>
+                    <td>{{ log.password_length }} chars</td>
+                    <td>{{ log.effective_entropy_bits }} bits</td>
+                    <td><strong>{{ log.score }}/100</strong></td>
+                    <td>
+                        <span class="badge badge-{{ log.rating.lower().replace(' ', '-') }}">{{ log.rating }}</span>
+                    </td>
+                    <td class="mono" style="font-size:0.78rem;">{{ log.issue_tags | join(', ') if log.issue_tags else 'clean' }}</td>
+                    <td style="color:#94a3b8;">{{ log.checked_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align:center; color:#94a3b8;">No audit records yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

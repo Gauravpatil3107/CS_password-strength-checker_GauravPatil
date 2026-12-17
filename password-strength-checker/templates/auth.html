@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}PassGuard | {{ 'Create Account' if mode == 'register' else 'Sign In' }}{% endblock %}
+
+{% block content %}
+<div style="max-width:460px; margin:2rem auto;">
+    <section class="card">
+        <div class="tabs" style="margin-bottom:1.25rem;">
+            <a href="{{ url_for('login') }}" class="tab-btn {{ 'active' if mode == 'login' else '' }}" style="text-align:center;">Sign In</a>
+            <a href="{{ url_for('register') }}" class="tab-btn {{ 'active' if mode == 'register' else '' }}" style="text-align:center;">Register</a>
+        </div>
+
+        {% if mode == 'register' %}
+        <h2 class="card-title" style="margin-bottom:0.35rem;">Create Secure Account</h2>
+        <p class="card-subtitle" style="margin-bottom:1.1rem;">Credentials are salted and hashed with PBKDF2-SHA256 before saving to SQLite.</p>
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="form-row">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required minlength="3" placeholder="e.g. gaurav_patil">
+            </div>
+            <div class="form-row">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="gaurav@example.com">
+            </div>
+            <div class="form-row">
+                <label for="password">Master Password (min 8 chars)</label>
+                <input type="password" id="password" name="password" required minlength="8" placeholder="Create a strong password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+        {% else %}
+        <h2 class="card-title" style="margin-bottom:0.35rem;">Sign In to PassGuard</h2>
+        <p class="card-subtitle" style="margin-bottom:1.1rem;">Access your personal audit telemetry and dashboard.</p>
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-row">
+                <label for="identifier">Username or Email</label>
+                <input type="text" id="identifier" name="identifier" required placeholder="Username or email">
+            </div>
+            <div class="form-row">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+        </form>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}PassGuard | Backend Database Inspector{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Backend Data Inspector (SQLite)</h1>
+        <p>Live view of persisted database tables in <code>passguard.db</code> proving salted credential hashing and zero-plaintext audit logging.</p>
+    </div>
+    <div class="privacy-badge">{{ snapshot.user_count }} Users &bull; {{ snapshot.log_count }} Audit Records</div>
+</section>
+
+<section class="card" style="margin-bottom:1.5rem;">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Table: <code>users</code> (Salted PBKDF2-SHA256 Hashes)</h2>
+            <p class="card-subtitle">Passwords are hashed with 600,000 PBKDF2-HMAC-SHA256 iterations and unique per-user random salts.</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Stored Password Hash (Never Plaintext)</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in snapshot.users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td><strong>{{ u.username }}</strong></td>
+                    <td>{{ u.email }}</td>
+                    <td class="hash-cell">{{ u.password_hash }}</td>
+                    <td style="color:#94a3b8;">{{ u.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center; color:#94a3b8;">No registered users yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Table: <code>audit_logs</code> (Anonymized Security Telemetry)</h2>
+            <p class="card-subtitle">Stores length, entropy, score, rating, and vulnerability tags without storing tested passwords.</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User ID</th>
+                    <th>Length</th>
+                    <th>Raw Entropy</th>
+                    <th>Effective Entropy</th>
+                    <th>Score</th>
+                    <th>Rating</th>
+                    <th>Issue Tags (JSON)</th>
+                    <th>Checked At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in snapshot.audit_logs %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.user_id if row.user_id is not none else 'NULL (Guest)' }}</td>
+                    <td>{{ row.password_length }}</td>
+                    <td>{{ row.entropy_bits }}</td>
+                    <td>{{ row.effective_entropy_bits }}</td>
+                    <td>{{ row.score }}</td>
+                    <td>{{ row.rating }}</td>
+                    <td class="mono" style="font-size:0.78rem;">{{ row.issue_tags }}</td>
+                    <td style="color:#94a3b8;">{{ row.checked_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" style="text-align:center; color:#94a3b8;">No audit records stored yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
